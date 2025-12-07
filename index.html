@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التعلم الذكي - ذوي الإعاقة الفكرية</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/mobile.css">
+        <!-- Essential Meta Tags for Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Prevent phone number detection on iOS -->
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Touch icon for mobile -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <style>
+    /* ===== RESPONSIVE CSS ONLY - FOR ALL SCREEN SIZES ===== */
+
+/* 1. BASE RESPONSIVE SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 2. CONTAINER RESPONSIVENESS */
+.container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 10px;
+    position: relative;
+}
+
+/* 3. MOBILE FIRST - SMALL PHONES (0-480px) */
+@media screen and (max-width: 480px) {
+    /* Header adjustments */
+    .header {
+        flex-direction: column;
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .logo h1 {
+        font-size: 1.2rem;
+    }
+    
+    .user-profile {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    /* Dashboard grid - single column */
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .card {
+        padding: 15px;
+        min-height: 200px;
+    }
+    
+    .card-icon {
+        font-size: 2rem;
+    }
+    
+    /* Sections padding */
+    .tests-section,
+    .videos-section,
+    .daily-tasks,
+    .stats-section {
+        padding: 15px;
+        margin: 12px 0;
+    }
+    
+    /* Grid layouts */
+    .tests-grid,
+    .videos-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    /* Video thumbnails */
+    .video-thumbnail {
+        height: 140px;
+    }
+    
+    /* Buttons */
+    .btn {
+        padding: 12px;
+        font-size: 0.9rem;
+        min-height: 44px; /* Touch-friendly */
+    }
+    
+    /* Badges */
+    .badges {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    .badge {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+    
+    /* Statistics grid */
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 10px;
+    }
+    
+    .stat-icon {
+        font-size: 2rem;
+    }
+    
+    .stat-card h3 {
+        font-size: 1.4rem;
+    }
+    
+    /* Modals */
+    .modal-content {
+        width: 95%;
+        max-height: 85vh;
+        max-width: 95%;
+    }
+    
+    .designers-content {
+        width: 95%;
+        max-width: 95%;
+    }
+    
+    /* Task items */
+    .task-item {
+        padding: 12px;
+    }
+    
+    /* Progress bars */
+    .progress-bar {
+        height: 8px;
+    }
+    
+    /* Font sizes for mobile */
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.2rem; }
+    h3 { font-size: 1.1rem; }
+    h4 { font-size: 1rem; }
+    p { font-size: 0.9rem; }
+}
+
+/* 4. PHONES (481px - 768px) */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header {
+        padding: 12px 15px;
+    }
+    
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+    
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .card {
+        padding: 18px;
+        min-height: 220px;
+    }
+    
+    .tests-section,
+    .videos-section,
+    .daily-tasks,
+    .stats-section {
+        padding: 18px;
+        margin: 15px 0;
+    }
+    
+    .tests-grid,
+    .videos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .video-thumbnail {
+        height: 150px;
+    }
+    
+    .btn {
+        padding: 13px;
+        font-size: 0.95rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+    
+    .modal-content {
+        width: 90%;
+        max-width: 90%;
+    }
+    
+    .progress-bar {
+        height: 10px;
+    }
+    
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.3rem; }
+    h3 { font-size: 1.2rem; }
+}
+
+/* 5. TABLETS (769px - 1024px) */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        padding: 20px;
+        max-width: 100%;
+    }
+    
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .card {
+        min-height: 250px;
+    }
+    
+    .tests-grid,
+    .videos-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    
+    .video-thumbnail {
+        height: 170px;
+    }
+    
+    .modal-content {
+        width: 80%;
+        max-width: 700px;
+    }
+    
+    .progress-bar {
+        height: 12px;
+    }
+    
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.5rem; }
+}
+
+/* 6. DESKTOPS (1025px - 1200px) */
+@media screen and (min-width: 1025px) and (max-width: 1200px) {
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 25px;
+    }
+    
+    .dashboard {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+    }
+    
+    .card {
+        min-height: 280px;
+        padding: 25px;
+    }
+    
+    .tests-grid,
+    .videos-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+    
+    .video-thumbnail {
+        height: 200px;
+    }
+    
+    .progress-bar {
+        height: 12px;
+    }
+}
+
+/* 7. LARGE DESKTOPS (1201px and above) */
+@media screen and (min-width: 1201px) {
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+    
+    .dashboard {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+    
+    .card {
+        min-height: 300px;
+        padding: 30px;
+    }
+    
+    .tests-grid,
+    .videos-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+    
+    .video-thumbnail {
+        height: 220px;
+    }
+    
+    .progress-bar {
+        height: 14px;
+    }
+}
+
+/* 8. LANDSCAPE MODE */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .container {
+        padding: 8px;
+    }
+    
+    .card {
+        min-height: 180px;
+        padding: 12px;
+    }
+    
+    .video-thumbnail {
+        height: 120px;
+    }
+    
+    .btn {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .dashboard {
+        gap: 10px;
+    }
+    
+    .progress-bar {
+        height: 8px;
+    }
+    
+    h3 { font-size: 1rem; }
+    p { font-size: 0.85rem; }
+}
+
+/* 9. VERY SMALL HEIGHT DEVICES */
+@media screen and (max-height: 400px) {
+    .card {
+        min-height: 150px;
+        padding: 10px;
+    }
+    
+    .card-icon {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+    }
+    
+    .video-thumbnail {
+        height: 100px;
+    }
+    
+    .btn {
+        padding: 8px;
+        font-size: 0.8rem;
+        margin-top: 8px;
+    }
+    
+    h3 { font-size: 0.9rem; }
+    p { font-size: 0.8rem; }
+}
+
+/* 10. HIGH DPI/ RETINA SCREENS */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .card,
+    .modal-content,
+    .video-card,
+    .test-card {
+        border: 0.5px solid rgba(0,0,0,0.1);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    .btn {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* 11. TOUCH DEVICE OPTIMIZATIONS */
+@media (hover: none) and (pointer: coarse) {
+    /* Make touch targets bigger */
+    .btn, 
+    .card,
+    .test-card,
+    .task-item,
+    .setting-item {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Remove hover effects on touch devices */
+    .card:hover {
+        transform: none;
+    }
+    
+    /* Add active states for touch */
+    .btn:active,
+    .card:active,
+    .test-card:active {
+        transform: scale(0.98);
+        opacity: 0.9;
+    }
+}
+
+/* 12. DESKTOP WITH HOVER SUPPORT */
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+    
+    .btn:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+    }
+}
+
+/* 13. SAFE AREA INSETS (For notched phones) */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: min(0vmin, env(safe-area-inset-left));
+        padding-right: min(0vmin, env(safe-area-inset-right));
+        padding-top: min(0vmin, env(safe-area-inset-top));
+        padding-bottom: min(0vmin, env(safe-area-inset-bottom));
+    }
+    
+    .header {
+        padding-top: max(15px, env(safe-area-inset-top));
+    }
+}
+
+/* 14. PRINT STYLES */
+@media print {
+    .header,
+    .btn,
+    .hamburger,
+    .mobile-nav,
+    .modal,
+    .play-btn {
+        display: none !important;
+    }
+    
+    .container {
+        background: white;
+        box-shadow: none;
+        padding: 20px;
+    }
+    
+    .card,
+    .test-card,
+    .video-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+}
+
+/* 15. DARK MODE SUPPORT */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+    
+    body {
+        background: #1a1a1a;
+        color: #ffffff;
+    }
+    
+    .container {
+        background: rgba(30, 30, 30, 0.95);
+    }
+    
+    .card,
+    .test-card,
+    .video-card,
+    .tests-section,
+    .videos-section,
+    .daily-tasks,
+    .stats-section {
+        background: #2d2d2d;
+        color: #ffffff;
+    }
+    
+    .header {
+        background: #2d2d2d;
+        color: #ffffff;
+    }
+    
+    .modal-content {
+        background: #2d2d2d;
+        color: #ffffff;
+    }
+}
+
+/* 16. REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .card:hover {
+        transform: none;
+    }
+    
+    .btn.pulse {
+        animation: none;
+    }
+}
+
+/* 17. HIGH CONTRAST MODE */
+@media (prefers-contrast: high) {
+    .btn {
+        border: 2px solid currentColor;
+    }
+    
+    .card {
+        border: 2px solid currentColor;
+    }
+    
+    .progress-fill {
+        border: 1px solid #000;
+    }
+}
+
+/* 18. MOBILE MENU SPECIFIC STYLES */
+.mobile-nav {
+    width: 85%;
+    max-width: 300px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    transition: right 0.3s ease;
+    z-index: 1000;
+}
+
+.mobile-nav.active {
+    right: 0;
+}
+
+/* Responsive mobile menu widths */
+@media screen and (max-width: 320px) {
+    .mobile-nav {
+        width: 90%;
+    }
+}
+
+@media screen and (min-width: 769px) {
+    .mobile-nav {
+        display: none;
+    }
+}
+
+/* 19. FLEXIBLE IMAGES */
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 20. RESPONSIVE TYPOGRAPHY */
+html {
+    font-size: 16px;
+}
+
+@media screen and (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    html {
+        font-size: 18px;
+    }
+}
+
+/* 21. RESPONSIVE GRID UTILITY CLASSES */
+.grid-1 { grid-template-columns: 1fr; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media screen and (max-width: 768px) {
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 22. RESPONSIVE HIDE/SHOW UTILITIES */
+.hide-mobile { display: none; }
+.show-mobile { display: block; }
+
+@media screen and (min-width: 769px) {
+    .hide-mobile { display: block; }
+    .show-mobile { display: none; }
+}
+
+/* 23. RESPONSIVE SPACING */
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 1rem; }
+.p-4 { padding: 1.5rem; }
+.p-5 { padding: 2rem; }
+
+@media screen and (max-width: 768px) {
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+}
+
+/* 24. RESPONSIVE MARGINS */
+.m-1 { margin: 0.25rem; }
+.m-2 { margin: 0.5rem; }
+.m-3 { margin: 1rem; }
+.m-4 { margin: 1.5rem; }
+.m-5 { margin: 2rem; }
+
+@media screen and (max-width: 768px) {
+    .m-3 { margin: 0.75rem; }
+    .m-4 { margin: 1rem; }
+    .m-5 { margin: 1.25rem; }
+}
+
+/* 25. RESPONSIVE GAPS */
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 1rem; }
+.gap-4 { gap: 1.5rem; }
+.gap-5 { gap: 2rem; }
+
+@media screen and (max-width: 768px) {
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+}
+
+/* 26. RESPONSIVE FONT SIZES */
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-base { font-size: 1rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.text-3xl { font-size: 1.875rem; }
+.text-4xl { font-size: 2.25rem; }
+
+@media screen and (max-width: 768px) {
+    .text-lg { font-size: 1rem; }
+    .text-xl { font-size: 1.125rem; }
+    .text-2xl { font-size: 1.25rem; }
+    .text-3xl { font-size: 1.5rem; }
+    .text-4xl { font-size: 1.75rem; }
+}
+
+/* 27. RESPONSIVE FLEX UTILITIES */
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+
+@media screen and (max-width: 768px) {
+    .flex-row-mobile { flex-direction: column; }
+    .flex-col-mobile { flex-direction: row; }
+}
+
+/* 28. RESPONSIVE VISIBILITY */
+.visible-mobile { display: block; }
+.visible-tablet { display: none; }
+.visible-desktop { display: none; }
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .visible-mobile { display: none; }
+    .visible-tablet { display: block; }
+    .visible-desktop { display: none; }
+}
+
+@media screen and (min-width: 1025px) {
+    .visible-mobile { display: none; }
+    .visible-tablet { display: none; }
+    .visible-desktop { display: block; }
+}
+
+/* 29. RESPONSIVE BORDER RADIUS */
+.rounded-sm { border-radius: 0.125rem; }
+.rounded { border-radius: 0.25rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+
+@media screen and (max-width: 768px) {
+    .rounded-lg { border-radius: 0.375rem; }
+    .rounded-xl { border-radius: 0.5rem; }
+    .rounded-2xl { border-radius: 0.75rem; }
+}
+
+/* 30. RESPONSIVE SHADOWS */
+.shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+.shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+.shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+
+@media screen and (max-width: 768px) {
+    .shadow-lg { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+}
+
+/* 31. RESPONSIVE ASPECT RATIOS */
+.aspect-ratio-16-9 {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+}
+
+.aspect-ratio-4-3 {
+    position: relative;
+    padding-bottom: 75%; /* 4:3 */
+    height: 0;
+}
+
+.aspect-ratio-1-1 {
+    position: relative;
+    padding-bottom: 100%; /* 1:1 */
+    height: 0;
+}
+
+.aspect-ratio-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 32. RESPONSIVE TABLE */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 33. RESPONSIVE FORM ELEMENTS */
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media screen and (min-width: 769px) {
+    input,
+    select,
+    textarea {
+        max-width: 400px;
+    }
+}
+
+/* 34. RESPONSIVE POSITIONING */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+@media screen and (max-width: 768px) {
+    .sticky-header {
+        position: fixed;
+        width: 100%;
+    }
+}
+
+/* 35. RESPONSIVE OVERFLOW */
+.overflow-auto {
+    overflow: auto;
+}
+
+@media screen and (max-width: 768px) {
+    .overflow-auto-mobile {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* 36. RESPONSIVE Z-INDEX */
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+/* 37. RESPONSIVE OPACITY */
+.opacity-0 { opacity: 0; }
+.opacity-25 { opacity: 0.25; }
+.opacity-50 { opacity: 0.5; }
+.opacity-75 { opacity: 0.75; }
+.opacity-100 { opacity: 1; }
+
+/* 38. RESPONSIVE DISPLAY */
+.block { display: block; }
+.inline-block { display: inline-block; }
+.inline { display: inline; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.none { display: none; }
+
+@media screen and (max-width: 768px) {
+    .block-mobile { display: block; }
+    .none-mobile { display: none; }
+}
+
+/* 39. RESPONSIVE ALIGNMENT */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+@media screen and (max-width: 768px) {
+    .text-center-mobile { text-align: center; }
+}
+
+/* 40. RESPONSIVE FLEX ALIGNMENT */
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.justify-start { justify-content: flex-start; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+
+/* 41. RESPONSIVE WIDTHS */
+.w-full { width: 100%; }
+.w-screen { width: 100vw; }
+.w-auto { width: auto; }
+
+@media screen and (min-width: 769px) {
+    .w-1\/2 { width: 50%; }
+    .w-1\/3 { width: 33.333%; }
+    .w-2\/3 { width: 66.666%; }
+    .w-1\/4 { width: 25%; }
+    .w-3\/4 { width: 75%; }
+}
+
+/* 42. RESPONSIVE HEIGHTS */
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+.h-auto { height: auto; }
+
+/* 43. RESPONSIVE MAX-WIDTHS */
+.max-w-xs { max-width: 20rem; }
+.max-w-sm { max-width: 24rem; }
+.max-w-md { max-width: 28rem; }
+.max-w-lg { max-width: 32rem; }
+.max-w-xl { max-width: 36rem; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-3xl { max-width: 48rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-5xl { max-width: 64rem; }
+.max-w-6xl { max-width: 72rem; }
+.max-w-7xl { max-width: 80rem; }
+.max-w-full { max-width: 100%; }
+.max-w-screen-sm { max-width: 640px; }
+.max-w-screen-md { max-width: 768px; }
+.max-w-screen-lg { max-width: 1024px; }
+.max-w-screen-xl { max-width: 1280px; }
+.max-w-screen-2xl { max-width: 1536px; }
+
+/* 44. RESPONSIVE MIN-WIDTHS */
+.min-w-0 { min-width: 0; }
+.min-w-full { min-width: 100%; }
+
+/* 45. RESPONSIVE MIN-HEIGHTS */
+.min-h-0 { min-height: 0; }
+.min-h-full { min-height: 100%; }
+.min-h-screen { min-height: 100vh; }
+
+/* 46. RESPONSIVE MAX-HEIGHTS */
+.max-h-0 { max-height: 0; }
+.max-h-full { max-height: 100%; }
+.max-h-screen { max-height: 100vh; }
+
+/* 47. RESPONSIVE OBJECT FIT */
+.object-contain { object-fit: contain; }
+.object-cover { object-fit: cover; }
+.object-fill { object-fit: fill; }
+.object-none { object-fit: none; }
+.object-scale-down { object-fit: scale-down; }
+
+/* 48. RESPONSIVE BACKGROUND */
+.bg-cover { background-size: cover; }
+.bg-contain { background-size: contain; }
+.bg-auto { background-size: auto; }
+
+/* 49. RESPONSIVE TRANSITIONS */
+.transition-none { transition: none; }
+.transition-all { transition: all 0.3s ease; }
+.transition-opacity { transition: opacity 0.3s ease; }
+.transition-transform { transition: transform 0.3s ease; }
+
+/* 50. RESPONSIVE ANIMATIONS */
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-spin {
+        animation: none;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <!-- الهيدر -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <h1>منصة التعلم الذكي</h1>
+            </div>
+            <div class="user-profile">
+                    <!-- زر فريق AM -->
+                <button class="designers-btn" onclick="openDesigners()">
+                    <span class="btn-icon">👥</span>
+                    <span class="btn-text">فريق AM</span>
+                </button>
+                <button class="settings-btn" onclick="openSettings()">⚙️ الإعدادات</button>
+                <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+                <div class="avatar" id="userAvatar">م</div>
+                <div>
+                    <h3 class="user-name" id="userName">أهلاً، </h3>
+                    <p id="userTasks">لديك ٣ مهام اليوم</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- الشبكة الرئيسية -->
+        <div class="dashboard">
+            <!-- بطاقة التعلم -->
+            <div class="card card-learning" onclick="openLearningSection()">
+                <div class="card-icon">📚</div>
+                <h3>مركز التعلم</h3>
+                <p>اكتشف دروس جديدة ومهارات متنوعة</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="mainProgress" style="width: 0%"></div>
+                </div>
+                <p class="progress-text" id="progressText">إنجاز 0% من المسار</p>
+                <button class="btn">ابدأ التعلم 🚀</button>
+            </div>
+
+            <!-- بطاقة الألعاب -->
+            <div class="card card-games" onclick="openGamesSection()">
+                <div class="card-icon">🎮</div>
+                <h3>الألعاب التعليمية</h3>
+                <p>تعلم باللعب والمرح مع تحديات شيقة</p>
+                <div class="badges">
+                    <div class="badge">🥇 ألعاب تفاعلية</div>
+                    <div class="badge">⭐ تعلم مسلي</div>
+                </div>
+                <button class="btn pulse">العب الآن 🎯</button>
+            </div>
+
+            <!-- بطاقة المهارات -->
+            <div class="card card-skills" onclick="openSkillsSection()">
+                <div class="card-icon">🛠️</div>
+                <h3>المهارات الحياتية</h3>
+                <p>طور مهاراتك اليومية بشكل تفاعلي</p>
+                <div class="badges">
+                    <div class="badge">✅ تدريبات عملية</div>
+                </div>
+                <button class="btn">تدرب الآن 💪</button>
+            </div>
+
+            <!-- بطاقة التقدم -->
+            <div class="card card-progress" onclick="showProgress()">
+                <div class="card-icon">📊</div>
+                <h3>تقدمي الشخصي</h3>
+                <p>شاهد إنجازاتك وتطور مهاراتك</p>
+                <div class="badges">
+                    <div class="badge">🏆 متابعة مستمرة</div>
+                    <div class="badge">📈 تطور دائم</div>
+                </div>
+                <button class="btn">رؤية التقدم 🌟</button>
+            </div>
+        </div>
+
+        <!-- قسم الاختبارات -->
+        <section class="tests-section">
+            <h2>🧩 الاختبارات التفاعلية</h2>
+            <div class="tests-grid">
+                <div class="test-card" onclick="startTest('colors')">
+                    <div class="test-icon">🎨</div>
+                    <h3>اختبار الألوان</h3>
+                    <p>اختبر معرفتك بالألوان</p>
+                    <div class="test-stats">
+                        <span>⭐ اختبار بسيط</span>
+                        <span>⏱️ ٥ دقائق</span>
+                    </div>
+                    <button class="btn">ابدأ الاختبار</button>
+                </div>
+                
+                <div class="test-card" onclick="startTest('animals')">
+                    <div class="test-icon">🐵</div>
+                    <h3>اختبار الحيوانات</h3>
+                    <p>ما مدى معرفتك بالحيوانات؟</p>
+                    <div class="test-stats">
+                        <span>⭐ اختبار ممتع</span>
+                        <span>⏱️ ٧ دقائق</span>
+                    </div>
+                    <button class="btn">ابدأ الاختبار</button>
+                </div>
+                
+                <div class="test-card" onclick="startTest('shapes')">
+                    <div class="test-icon">🔺</div>
+                    <h3>اختبار الأشكال</h3>
+                    <p>تعرف على الأشكال الهندسية</p>
+                    <div class="test-stats">
+                        <span>⭐ اختبار تعليمي</span>
+                        <span>⏱️ ٦ دقائق</span>
+                    </div>
+                    <button class="btn">ابدأ الاختبار</button>
+                </div>
+            </div>
+        </section>
+<!-- قسم الفيديوهات التعليمية -->
+<section class="videos-section">
+    <div class="section-header">
+        <h2><i class="fas fa-video"></i> الفيديوهات التعليمية</h2>
+        <div class="section-controls">
+            <button class="section-btn" onclick="toggleVideoSection()" title="إغلاق/فتح القسم">
+                <i class="fas fa-times"></i>
+            </button>
+            <button class="section-btn" onclick="showAllVideos()" title="عرض الكل">
+                <i class="fas fa-expand"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="videos-container" id="videosContainer">
+        <div class="videos-grid" id="videosGrid">
+            <!-- فيديو 1: تعلم الألوان -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://img.youtube.com/vi/VAX9S8F8ao4/mqdefault.jpg" alt="تعلم الألوان" onerror="this.style.display='none'">
+                    <div class="thumbnail-placeholder">🎨</div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <div class="video-duration">5:00</div>
+                </div>
+                <div class="video-info">
+                    <h3>تعلم الألوان الأساسية</h3>
+                    <p class="video-description">تعرف على الألوان الأساسية والثانوية</p>
+                    <div class="video-meta">
+                        <span class="video-stat"><i class="fas fa-star"></i> سهل</span>
+                    </div>
+                </div>
+                <div class="video-actions">
+                    <button class="btn video-btn" onclick="openYouTubeVideo('VAX9S8F8ao4')">
+                        <i class="fas fa-play"></i> مشاهدة على YouTube
+                </div>
+            </div>
+            
+            <!-- فيديو 2: تعلم الحيوانات -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://img.youtube.com/vi/0xYTcZvVCuI/mqdefault.jpg" alt="تعلم الحيوانات" onerror="this.style.display='none'">
+                    <div class="thumbnail-placeholder">🐵</div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <div class="video-duration">6:30</div>
+                </div>
+                <div class="video-info">
+                    <h3>تعلم أسماء الحيوانات</h3>
+                    <p class="video-description">تعرف على الحيوانات وأصواتها</p>
+                    <div class="video-meta">
+                        <span class="video-stat"><i class="fas fa-star"></i> متوسط</span>
+                    </div>
+                </div>
+                <div class="video-actions">
+                    <button class="btn video-btn" onclick="openYouTubeVideo('0xYTcZvVCuI')">
+                        <i class="fas fa-play"></i> مشاهدة على YouTube
+                    </button>
+                   
+                </div>
+            </div>
+            
+            <!-- فيديو 3: تعلم الأشكال -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://img.youtube.com/vi/RXs_lCpaACg/mqdefault.jpg" alt="تعلم الأشكال" onerror="this.style.display='none'">
+                    <div class="thumbnail-placeholder">🔺</div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <div class="video-duration">7:15</div>
+                </div>
+                <div class="video-info">
+                    <h3>تعلم الأشكال الهندسية</h3>
+                    <p class="video-description">تعرف على الأشكال الهندسية البسيطة</p>
+                    <div class="video-meta">
+
+                        <span class="video-stat"><i class="fas fa-star"></i> صعب</span>
+                    </div>
+                </div>
+                <div class="video-actions">
+                    <button class="btn video-btn" onclick="openYouTubeVideo('RXs_lCpaACg')">
+                        <i class="fas fa-play"></i> مشاهدة على YouTube
+                    </button>
+        
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="videos-footer">
+        <span class="videos-counter" id="videosCounter">3 فيديوهات تعليمية</span>
+    </div>
+</section>
+
+<script>
+function openYouTubeVideo(videoId) {
+    // فتح الفيديو في علامة تبويب جديدة على YouTube
+    window.open(`https://www.youtube.com/watch?v=${videoId}`, '_blank');
+}
+
+function toggleVideoSection() {
+    const container = document.getElementById('videosContainer');
+    container.style.display = container.style.display === 'none' ? 'block' : 'none';
+}
+
+function showAllVideos() {
+    // إذا كنت تريد عرض كل الفيديوهات دفعة واحدة
+    const videoCards = document.querySelectorAll('.video-card');
+    videoCards.forEach(card => {
+        card.style.display = 'block';
+    });
+    document.getElementById('videosCounter').textContent = `${videoCards.length} فيديوهات تعليمية`;
+}
+
+function addToFavorites(videoId) {
+    // دالة لإضافة الفيديو إلى المفضلة
+    alert(`تم إضافة الفيديو ${videoId} إلى المفضلة`);
+    // هنا يمكنك إضافة الكود لحفظ في localStorage أو إرسال لخادم
+}
+</script>
+
+        <!-- المهام اليومية -->
+        <section class="daily-tasks">
+            <h2>📋 المهام اليومية</h2>
+            <p>أكمل مهامك اليومية لكسب النقاط والشارات!</p>
+            
+            <div class="task-list">
+                <div class="task-item" data-points="15">
+                    <div class="task-checkbox">✓</div>
+                    <div>
+                        <h4>مشاهدة درس الألوان</h4>
+                        <p>+١٥ نقطة</p>
+                    </div>
+                </div>
+                
+                <div class="task-item" data-points="20">
+                    <div class="task-checkbox">✓</div>
+                    <div>
+                        <h4>لعبة تركيب الصور</h4>
+                        <p>+٢٠ نقطة</p>
+                    </div>
+                </div>
+                
+                <div class="task-item" data-points="25">
+                    <div class="task-checkbox">✓</div>
+                    <div>
+                        <h4>تمرين مهارات التواصل</h4>
+                        <p>+٢٥ نقطة</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الإحصائيات -->
+        <section class="stats-section">
+            <h2>📈 إحصائيات اليوم</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <h3 id="pointsStat">0 نقطة</h3>
+                    <p>النقاط المكتسبة</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <h3 id="tasksStat">0 مهام</h3>
+                    <p>مكتملة هذا الأسبوع</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎥</div>
+                    <h3 id="videosStat">0 فيديو</h3>
+                    <p>تم مشاهدتها</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- نافذة الإعدادات -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ الإعدادات</h2>
+                <span class="close" onclick="closeSettings()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="security-question">
+                    <h3>🔐 سؤال الأمان</h3>
+                    <p id="mathQuestion">ما ناتج 5 + 3؟</p>
+                    <input type="number" id="mathAnswer" placeholder="أدخل الإجابة">
+                    <button onclick="checkMathAnswer()">تحقق</button>
+                </div>
+                <div id="settingsMenu" class="settings-menu" style="display: none;">
+                    <div class="setting-item">
+                        <label>🌙 الوضع الليلي</label>
+                        <label class="switch">
+                            <input type="checkbox" id="darkMode" onchange="toggleDarkMode()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>🔠 حجم الخط</label>
+                        <select id="fontSize" onchange="changeFontSize()">
+                            <option value="small">صغير</option>
+                            <option value="medium" selected>متوسط</option>
+                            <option value="large">كبير</option>
+                            <option value="x-large">كبير جداً</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>🌐 اللغة</label>
+                        <select id="language" onchange="changeLanguage()">
+                            <option value="ar">العربية</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>🔊 الصوت</label>
+                        <label class="switch">
+                            <input type="checkbox" id="sound" checked onchange="toggleSound()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- مودال فريق AM -->
+        <div id="designersModal" class="modal designers-modal">
+            <div class="modal-content designers-content">
+                <div class="modal-header">
+                    <h2>👥 فريق AM - المطورين والمصممين</h2>
+                    <span class="close" onclick="closeDesigners()">&times;</span>
+                </div>
+                <div class="modal-body designers-body">
+                    <div class="designers-intro">
+                        <p>فريق <strong>AM</strong> المتخصص من المطورين والمصممين الذين عملوا بجد لإنشاء هذه المنصة التعليمية لذوي الإعاقة الفكرية.</p>
+                    </div>
+                    
+                    <div class="designers-grid">
+                        <!-- مطور 1: عبدالحميد علي -->
+                        <div class="designer-card">
+                            <div class="designer-img-container">
+                                <img src="Photo/Abdelhamid Ali Salem.jpeg" 
+                                     alt="عبدالحميد علي سالم" 
+                                     class="designer-img"
+                                     onerror="handleImageError(this, 'عبدالحميد')">
+                                <div class="designer-overlay">
+                                    <span class="designer-role">مطور الواجهة</span>
+                                </div>
+                            </div>
+                            <div class="designer-info">
+                                <h3 class="designer-name">عبدالحميد علي سالم</h3>
+                                <p class="designer-bio">مطور واجهات أمامية متخصص في جافاسكريبت وتجربة المستخدم. يركز على جعل التطبيقات سهلة الاستخدام وسريعة الاستجابة.</p>
+                                <div class="designer-skills">
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">CSS3</span>
+                                    <span class="skill-tag">Responsive</span>
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">Vue.js</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- مصمم 2: مصطفى عبدالحميد -->
+                        <div class="designer-card">
+                            <div class="designer-img-container">
+                                <img src="Photo/Mostafa Abdelhamid Hitler.jpeg" 
+                                     alt="مصطفى عبدالحميد" 
+                                     class="designer-img"
+                                     onerror="handleImageError(this, 'مصطفى')">
+                                <div class="designer-overlay">
+                                    <span class="designer-role">مصمم واجهات</span>
+                                </div>
+                            </div>
+                            <div class="designer-info">
+                                <h3 class="designer-name">مصطفى عبدالحميد</h3>
+                                <p class="designer-bio">مصمم واجهات مستخدم متخصص في التصميم الشامل والوصول للجميع. خبرة 5 سنوات في تصميم واجهات لذوي الاحتياجات الخاصة.</p>
+                                <div class="designer-skills">
+                                    <span class="skill-tag">UI/UX</span>
+                                    <span class="skill-tag">تصميم شمولي</span>
+                                    <span class="skill-tag">تجربة المستخدم</span>
+                                    <span class="skill-tag">Figma</span>
+                                    <span class="skill-tag">Adobe XD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-stats">
+                        <div class="team-stat">
+                            <div class="stat-number">٢</div>
+                            <div class="stat-label">أعضاء فريق AM</div>
+                        </div>
+                        <div class="team-stat">
+                            <div class="stat-number">٥+</div>
+                            <div class="stat-label">سنوات خبرة</div>
+                        </div>
+                        <div class="team-stat">
+                            <div class="stat-number">١٠٠٪</div>
+                            <div class="stat-label">تركيز على الوصول الشامل</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </body>
+    <script src="Java/script.js"></script>
+    <script src="Java/auth.js"></script>
+    <script src="Java/games.js"></script>
+    <script src="Java/skills.js"></script>
+    <script src="Java/tests.js"></script>
+    <script src="Java/settings.js"></script>
+    <script src="Java/designers.js"></script>
+    <script>
+                // ===== JAVASCRIPT CODE =====
+
+        // DOM Elements
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const closeMobileNav = document.getElementById('closeMobileNav');
+        const settingsModal = document.getElementById('settingsModal');
+        const designersModal = document.getElementById('designersModal');
+
+        // ===== MOBILE NAVIGATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize mobile features
+            initMobileFeatures();
+            
+            // Load user data
+            loadUserData();
+            
+            // Load user preferences
+            loadUserPreferences();
+            
+            // Make buttons touch-friendly
+            makeButtonsTouchFriendly();
+            
+            // Generate security question
+            generateSecurityQuestion();
+            
+            // Update user info in mobile menu
+            updateMobileUserInfo();
+        });
+
+        // Toggle mobile menu
+        function toggleMobileMenu(forceClose = null) {
+            if (forceClose === false || (mobileNav.classList.contains('active') && forceClose !== true)) {
+                mobileNav.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            } else {
+                mobileNav.classList.add('active');
+                mobileOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Initialize mobile features
+        function initMobileFeatures() {
+            // Mobile menu event listeners
+            if (hamburger) hamburger.addEventListener('click', () => toggleMobileMenu());
+            if (closeMobileNav) closeMobileNav.addEventListener('click', () => toggleMobileMenu(false));
+            if (mobileOverlay) mobileOverlay.addEventListener('click', () => toggleMobileMenu(false));
+            
+            // Close menu when clicking on links
+            const mobileLinks = document.querySelectorAll('.mobile-nav-list a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        toggleMobileMenu(false);
+                    }
+                });
+            });
+            
+            // Handle orientation change
+            window.addEventListener('orientationchange', function() {
+                setTimeout(() => {
+                    toggleMobileMenu(false);
+                    adjustForOrientation();
+                }, 300);
+            });
+            
+            // Adjust layout on resize
+            window.addEventListener('resize', handleResize);
+            
+            // Prevent double-tap zoom
+            preventDoubleTapZoom();
+            
+            // Initialize swipe gestures
+            initSwipeGestures();
+            
+            // Detect device type
+            detectDevice();
+        }
+
+        // Handle window resize
+        function handleResize() {
+            if (window.innerWidth > 768) {
+                toggleMobileMenu(false);
+            }
+            
+            updateMobileUserInfo();
+            adjustProgressBars();
+        }
+
+        // Update mobile menu user info
+        function updateMobileUserInfo() {
+            const userName = document.getElementById('userName')?.textContent || 'أهلاً، ';
+            const userTasks = document.getElementById('userTasks')?.textContent || 'لديك ٣ مهام اليوم';
+            
+            const mobileUserName = document.getElementById('mobileUserName');
+            const mobileUserTasks = document.getElementById('mobileUserTasks');
+            
+            if (mobileUserName) mobileUserName.textContent = userName;
+            if (mobileUserTasks) mobileUserTasks.textContent = userTasks;
+        }
+
+        // Make buttons touch-friendly
+        function makeButtonsTouchFriendly() {
+            const buttons = document.querySelectorAll('button, .btn, .card, .test-card');
+            
+            buttons.forEach(button => {
+                button.classList.add('touch-friendly');
+                
+                // Add touch feedback
+                button.addEventListener('touchstart', function() {
+                    this.style.opacity = '0.8';
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                button.addEventListener('touchend', function() {
+                    this.style.opacity = '1';
+                    this.style.transform = 'scale(1)';
+                });
+                
+                // Prevent context menu on long press
+                button.addEventListener('contextmenu', function(e) {
+                    e.preventDefault();
+                    return false;
+                });
+            });
+        }
+
+        // Prevent double-tap zoom on mobile
+        function preventDoubleTapZoom() {
+            let lastTouchEnd = 0;
+            
+            document.addEventListener('touchend', function(event) {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+        }
+
+        // Adjust progress bars for mobile
+        function adjustProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            
+            progressBars.forEach(bar => {
+                if (window.innerWidth <= 480) {
+                    bar.style.height = '8px';
+                } else {
+                    bar.style.height = '12px';
+                }
+            });
+        }
+
+        // Load user data
+        function loadUserData() {
+            // Simulate loading user data
+            setTimeout(() => {
+                updateProgress(65); // Example: 65% progress
+                updateStats();
+            }, 500);
+        }
+
+        // Update progress bar
+        function updateProgress(percentage) {
+            const mainProgress = document.getElementById('mainProgress');
+            const progressText = document.getElementById('progressText');
+            
+            if (mainProgress && progressText) {
+                mainProgress.style.width = percentage + '%';
+                progressText.textContent = `إنجاز ${percentage}% من المسار`;
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const points = localStorage.getItem('userPoints') || '125';
+            const completedTasks = localStorage.getItem('completedTasks') || '5';
+            const watchedVideos = localStorage.getItem('watchedVideos') || '3';
+            
+            document.getElementById('pointsStat').textContent = `${points} نقطة`;
+            document.getElementById('tasksStat').textContent = `${completedTasks} مهام`;
+            document.getElementById('videosStat').textContent = `${watchedVideos} فيديو`;
+        }
+
+        // Initialize swipe gestures
+        function initSwipeGestures() {
+            let startX, startY;
+            
+            document.addEventListener('touchstart', function(e) {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            });
+            
+            document.addEventListener('touchend', function(e) {
+                if (!startX || !startY) return;
+                
+                const endX = e.changedTouches[0].clientX;
+                const endY = e.changedTouches[0].clientY;
+                
+                const diffX = startX - endX;
+                const diffY = startY - endY;
+                
+                // Only consider horizontal swipes
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                    if (diffX > 0) {
+                        // Swipe left - close mobile menu if open
+                        if (mobileNav.classList.contains('active')) {
+                            toggleMobileMenu(false);
+                        }
+                    } else {
+                        // Swipe right - open mobile menu if on mobile
+                        if (window.innerWidth <= 768 && !mobileNav.classList.contains('active')) {
+                            toggleMobileMenu(true);
+                        }
+                    }
+                }
+                
+                startX = null;
+                startY = null;
+            });
+        }
+
+        // Adjust for orientation
+        function adjustForOrientation() {
+            const isLandscape = window.innerWidth > window.innerHeight;
+            
+            if (isLandscape && window.innerWidth <= 768) {
+                document.querySelectorAll('.card').forEach(card => {
+                    card.style.minHeight = '200px';
+                });
+            }
+        }
+
+        // Fullscreen functionality
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Vibration feedback for mobile
+        function vibrate(duration = 50) {
+            if ('vibrate' in navigator) {
+                navigator.vibrate(duration);
+            }
+        }
+
+        // Add vibration to buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const interactiveElements = document.querySelectorAll('.btn, .card, .test-card');
+            
+            interactiveElements.forEach(element => {
+                element.addEventListener('click', () => {
+                    vibrate(30);
+                });
+            });
+        });
+
+        // Device detection and feature adjustments
+        function detectDevice() {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                document.body.classList.add('mobile-device');
+            }
+            
+            if (isIOS) {
+                document.body.classList.add('ios-device');
+                // iOS specific adjustments
+                const metaViewport = document.querySelector('meta[name="viewport"]');
+                if (metaViewport) {
+                    metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+                }
+            }
+        }
+    </script>
+</html> 
